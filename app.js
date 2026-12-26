@@ -1,0 +1,160 @@
+// ===== EDIT YOUR DETAILS HERE =====
+const PHONE = '919328554852';   // WhatsApp number with country code
+const EMAIL = '';               // e.g. 'you@example.com' (email link appears once filled)
+const PROFILE = '';             // Behance / LinkedIn URL
+
+// cat: packaging | logos | posters.  images: first one is the card thumbnail.
+const PROJECTS = [
+ {
+  "cat": "packaging",
+  "title": "Gokul Poha",
+  "thumb": "t-gokul",
+  "client": "Gokul Mamra Pvt. Ltd., Bavla",
+  "spec": "30 kg · 610 × 1050 mm",
+  "images": [
+   "gokul"
+  ],
+  "about": "A flattened rice bag in deep green and gold, with a temple arch, flute and peacock feather around the wordmark.",
+  "d": {
+   "Plates": "Black, Cyan, Yellow, Magenta + 2 SP"
+  }
+ },
+ {
+  "cat": "packaging",
+  "title": "FeedMan Champ series",
+  "client": "FeedMan AgroVet, Modasa",
+  "spec": "50 kg · cattle feed",
+  "images": [
+   "champ-10000",
+   "champ-8000",
+   "champ-6000",
+   "nidhi"
+  ],
+  "about": "One Gujarati bag system across three grades, told apart by colour: orange, purple and maroon. Mockups plus the Champ 8000 layout.",
+  "d": {
+   "Layout": "670 × 1055 mm"
+  }
+ },
+ {
+  "cat": "packaging",
+  "title": "Klayora Clay Bottle Box",
+  "thumb": "t-klayora",
+  "client": "Klayora",
+  "spec": "12 × 12 × 31 cm carton",
+  "images": [
+   "klayora",
+   "klayora-flat"
+  ],
+  "about": "A folding carton for a clay water bottle, with gold and green leaf artwork across all panels.",
+  "d": {
+   "Flat width": "48 cm (4 × 12) + 1.5 cm glue flap",
+   "Height": "12 cm top + 31 cm body + 6 cm bottom"
+  }
+ },
+ {
+  "cat": "packaging",
+  "title": "Rajbhog Gold Suji and Rawa",
+  "thumb": "t-suji",
+  "client": "Vishwachandra Agro Industries, Jalgaon",
+  "spec": "30 kg · 500 × 850 mm · Glossy BOPP",
+  "images": [
+   "suji",
+   "rawa"
+  ],
+  "about": "Two products on one structure, with green for suji and orange for rawa.",
+  "d": {
+   "Width": "10 + 100 + 380 + 10 mm",
+   "Height": "100 + 650 + 100 mm"
+  }
+ },
+ {
+  "cat": "logos",
+  "title": "Shree Ram Children’s Wear",
+  "thumb": "t-shreeram",
+  "client": "Kids’ clothing",
+  "spec": "3 concepts",
+  "images": [
+   "shreeram-2",
+   "shreeram-1",
+   "shreeram-3"
+  ],
+  "about": "Three directions for one brand: an SR monogram with a child’s face, a crowned hanger with a heart, and a hanger letterform.",
+  "d": {
+   "Deliverable": "Logo concepts in a circular gold frame"
+  }
+ },
+ {
+  "cat": "posters",
+  "title": "Ganesh Chaturthi poster",
+  "client": "Kotak Polypack Industries",
+  "spec": "Square social post",
+  "images": [
+   "ganesh"
+  ],
+  "about": "Festival greeting with the company lockup and contact strip.",
+  "d": {}
+ }
+];
+// ==================================
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const src = n => (window.IMG && window.IMG[n]) || `images/${n}.webp`;
+const el = (tag, props={}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+$$('[data-img]').forEach(i => i.src = src(i.dataset.img));
+
+let filter = 'all', showAll = false;
+const cards = PROJECTS.map(p => {
+  const card = el('button',{className:'card',type:'button'},
+    el('img',{src:src(p.thumb||p.images[0]),alt:p.title,loading:'lazy'}),
+    el('span',{className:'info'}, el('b',{textContent:p.title}), el('span',{textContent:p.client+' · '+p.spec})));
+  card.onclick = () => openCase(p);
+  $('#grid').append(card);
+  return {card,p};
+});
+function render(){
+  const match = cards.filter(c => filter === 'all' || c.p.cat === filter);
+  cards.forEach(c => c.card.hidden = true);
+  match.slice(0, showAll ? match.length : 6).forEach(c => c.card.hidden = false);
+  $('#more').hidden = showAll || match.length <= 6;
+}
+$('#more').onclick = () => { showAll = true; render(); };
+$$('[data-filter]').forEach(b => b.onclick = () => {
+  filter = b.dataset.filter; showAll = false;
+  $$('[data-filter]').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+});
+render();
+
+function openCase(p){
+  $('#c-title').textContent = p.title;
+  $('#c-about').textContent = p.about;
+  $('#c-shots').replaceChildren(...p.images.map((n,i) => el('img',{src:src(n),alt:`${p.title}, view ${i+1}`})));
+  $('#c-specs').replaceChildren(...Object.entries({Client:p.client,Spec:p.spec,...p.d}).flatMap(([k,v]) => [el('dt',{textContent:k}), el('dd',{textContent:v})]));
+  $('#case').showModal(); $('#case').scrollTop = 0;
+}
+$('#close').onclick = () => $('#case').close();
+$('#case').onclick = e => { if (e.target === $('#case')) $('#case').close(); };
+
+const setMenu = open => { $('#nav').classList.toggle('open', open); $('#menu').setAttribute('aria-expanded', open); };
+$('#menu').onclick = () => setMenu(!$('#nav').classList.contains('open'));
+$$('#nav a').forEach(a => a.onclick = () => setMenu(false));
+
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const msg = `Hello Himmat,\nName: ${f.get('name')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone') || '-'}\n\n${f.get('message')}`;
+  $('#msg').value = msg;
+  $('#wa').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+  $('#result').hidden = false; $('#wa').focus();
+};
+$('#copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#msg').value); $('#copy').textContent = 'Copied'; }
+  catch { $('#msg').select(); }
+};
+
+const root = document.documentElement, dq = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : dq.matches;
+function paint(){ const d = isDark(); $('#theme').textContent = d ? 'Light' : 'Dark'; $('#theme').setAttribute('aria-label', d ? 'Light mode' : 'Dark mode'); $('#theme').setAttribute('aria-pressed', d); }
+try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch {}
+$('#theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch {} paint(); };
+dq.addEventListener('change', paint);
+new MutationObserver(paint).observe(root, {attributeFilter:['data-theme']});
+paint();
