@@ -158,3 +158,13 @@ $('#theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; 
 dq.addEventListener('change', paint);
 new MutationObserver(paint).observe(root, {attributeFilter:['data-theme']});
 paint();
+
+// cards rise in as you scroll; skipped when motion is reduced
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {rootMargin:'0px 0px -40px'});
+  document.querySelectorAll('.card, .three > div').forEach(n => {
+    if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('reveal'); io.observe(n); }
+  });
+}
