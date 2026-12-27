@@ -23,9 +23,11 @@ const PROJECTS = [
  {
   "cat": "packaging",
   "title": "FeedMan Champ series",
+  "thumb": "t-champ-3d",
   "client": "FeedMan AgroVet, Modasa",
   "spec": "50 kg · cattle feed",
   "images": [
+   "champ-3d",
    "champ-10000",
    "champ-8000",
    "champ-6000",
@@ -56,10 +58,11 @@ const PROJECTS = [
  {
   "cat": "packaging",
   "title": "Rajbhog Gold Suji and Rawa",
-  "thumb": "t-suji",
+  "thumb": "t-rajbhog-3d",
   "client": "Vishwachandra Agro Industries, Jalgaon",
   "spec": "30 kg · 500 × 850 mm · Glossy BOPP",
   "images": [
+   "rajbhog-3d",
    "suji",
    "rawa"
   ],
