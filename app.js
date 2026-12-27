@@ -8,10 +8,11 @@ const PROJECTS = [
  {
   "cat": "packaging",
   "title": "Gokul Poha",
-  "thumb": "t-gokul",
+  "thumb": "t-gokul-3d",
   "client": "Gokul Mamra Pvt. Ltd., Bavla",
   "spec": "30 kg · 610 × 1050 mm",
   "images": [
+   "gokul-3d",
    "gokul"
   ],
   "about": "Brief: A 30 kg rice bag for Gokul Mamra Pvt. Ltd., Bavla.\nDesign: Deep green and gold, with a temple arch, flute and peacock feather around the brand name.",
