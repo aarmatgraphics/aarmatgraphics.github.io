@@ -14,7 +14,7 @@ const PROJECTS = [
   "images": [
    "gokul"
   ],
-  "about": "A flattened rice bag in deep green and gold, with a temple arch, flute and peacock feather around the wordmark.",
+  "about": "Brief: A 30 kg rice bag for Gokul Mamra Pvt. Ltd., Bavla.\nDesign: Deep green and gold, with a temple arch, flute and peacock feather around the brand name.",
   "d": {
    "Plates": "Black, Cyan, Yellow, Magenta + 2 SP"
   }
@@ -30,7 +30,7 @@ const PROJECTS = [
    "champ-6000",
    "nidhi"
   ],
-  "about": "One Gujarati bag system across three grades, told apart by colour: orange, purple and maroon. Mockups plus the Champ 8000 layout.",
+  "about": "Brief: 50 kg cattle feed bags in three grades for FeedMan AgroVet, Modasa.\nDesign: One Gujarati layout, with orange, purple and maroon to tell the grades apart.",
   "d": {
    "Layout": "670 × 1055 mm"
   }
@@ -38,14 +38,15 @@ const PROJECTS = [
  {
   "cat": "packaging",
   "title": "Klayora Clay Bottle Box",
-  "thumb": "t-klayora",
+  "thumb": "t-klayora-3d",
   "client": "Klayora",
   "spec": "12 × 12 × 31 cm carton",
   "images": [
-   "klayora",
+   "klayora-3d",
+   "klayora-sides",
    "klayora-flat"
   ],
-  "about": "A folding carton for a clay water bottle, with gold and green leaf artwork across all panels.",
+  "about": "Brief: A carton for a clay water bottle.\nDesign: Gold and green leaf artwork across all panels.",
   "d": {
    "Flat width": "48 cm (4 × 12) + 1.5 cm glue flap",
    "Height": "12 cm top + 31 cm body + 6 cm bottom"
@@ -61,7 +62,7 @@ const PROJECTS = [
    "suji",
    "rawa"
   ],
-  "about": "Two products on one structure, with green for suji and orange for rawa.",
+  "about": "Brief: Two 30 kg bags for Vishwachandra Agro Industries, Jalgaon.\nDesign: One structure for both, with green for suji and orange for rawa.",
   "d": {
    "Width": "10 + 100 + 380 + 10 mm",
    "Height": "100 + 650 + 100 mm"
@@ -78,7 +79,7 @@ const PROJECTS = [
    "shreeram-1",
    "shreeram-3"
   ],
-  "about": "Three directions for one brand: an SR monogram with a child’s face, a crowned hanger with a heart, and a hanger letterform.",
+  "about": "Brief: A logo for a kids’ clothing brand.\nDesign: Three concepts: an SR monogram with a child’s face, a crowned hanger with a heart, and a hanger letterform.",
   "d": {
    "Deliverable": "Logo concepts in a circular gold frame"
   }
@@ -91,7 +92,7 @@ const PROJECTS = [
   "images": [
    "ganesh"
   ],
-  "about": "Festival greeting with the company lockup and contact strip.",
+  "about": "Brief: A festival greeting post for Kotak Polypack Industries.\nDesign: A square social media post with the company name and contact strip.",
   "d": {}
  }
 ];
