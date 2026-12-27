@@ -168,3 +168,15 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     if (n.getBoundingClientRect().top > innerHeight) { n.classList.add('reveal'); io.observe(n); }
   });
 }
+
+// soft light that follows the cursor or finger
+const glow = document.getElementById('glow');
+if (glow) {
+  addEventListener('pointermove', e => {
+    glow.style.setProperty('--x', e.clientX + 'px');
+    glow.style.setProperty('--y', e.clientY + 'px');
+    glow.classList.add('on');
+  }, {passive:true});
+  ['pointerup','pointercancel'].forEach(t => addEventListener(t, e => { if (e.pointerType !== 'mouse') glow.classList.remove('on'); }));
+  document.documentElement.addEventListener('mouseleave', () => glow.classList.remove('on'));
+}
