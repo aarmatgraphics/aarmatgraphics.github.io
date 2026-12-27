@@ -71,3 +71,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:16px 0}dt{fon
  .hero .wrap{grid-template-columns:1fr;gap:36px;padding-block:40px}
  .grid{grid-template-columns:1fr}.group{grid-template-columns:1fr;gap:10px}section{padding-block:60px}
 }
+
+/* glass buttons */
+:root{--glass:rgba(255,255,255,.45);--glass-edge:rgba(255,255,255,.95);--glass-ring:rgba(20,23,28,.14);--tint:rgba(29,78,216,.82);--glow-a:rgba(29,78,216,.30);--glow-b:rgba(236,72,153,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(255,255,255,.09);--glass-edge:rgba(255,255,255,.28);--glass-ring:rgba(255,255,255,.14);--tint:rgba(138,180,255,.85);--glow-a:rgba(96,140,255,.34);--glow-b:rgba(236,72,153,.22)}}
+:root[data-theme="dark"]{--glass:rgba(255,255,255,.09);--glass-edge:rgba(255,255,255,.28);--glass-ring:rgba(255,255,255,.14);--tint:rgba(138,180,255,.85);--glow-a:rgba(96,140,255,.34);--glow-b:rgba(236,72,153,.22)}
+.hero,#portfolio,#contact{background-image:radial-gradient(420px circle at 12% 88%,var(--glow-a),transparent 70%),radial-gradient(360px circle at 46% 8%,var(--glow-b),transparent 70%)}
+.btn,.tabs button,#theme,header .hire,.social a{position:relative;background:linear-gradient(160deg,var(--glass-edge) -40%,var(--glass) 45%,var(--glass));color:var(--ink);border:1px solid var(--glass-ring);border-radius:999px;-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1px 1px var(--glass-edge),inset 0 -6px 12px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.14);transition:transform .18s,box-shadow .18s}
+.btn.solid,.tabs button[aria-pressed=true],header .hire{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 55%),var(--tint);color:var(--on-accent);border-color:var(--glass-ring)}
+.btn:hover,.tabs button:hover,#theme:hover,header .hire:hover,.social a:hover{transform:translateY(-2px);box-shadow:inset 0 1px 1px var(--glass-edge),0 10px 26px rgba(0,0,0,.2)}
+.btn:hover:not(.solid){background:linear-gradient(160deg,var(--glass-edge),var(--glass));color:var(--ink);border-color:var(--glass-ring)}
+.btn:active,.tabs button:active,#theme:active,header .hire:active,.social a:active{transform:scale(.96)}
