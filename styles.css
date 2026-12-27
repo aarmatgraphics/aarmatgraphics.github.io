@@ -117,3 +117,6 @@ footer{padding-bottom:96px}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 #c-about{white-space:pre-line}
 .shots img{max-height:70vh;max-width:100%;width:auto;height:auto}
+.quote{max-width:720px;margin:28px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:32px}
+.quote blockquote{margin:0;font:700 1.25rem/1.6 var(--head)}.quote p{margin:0}
+.quote figcaption{margin-top:20px;color:var(--muted)}.quote figcaption b{color:var(--ink)}.quote figcaption span{display:block;font-size:.85rem;margin-top:4px}
