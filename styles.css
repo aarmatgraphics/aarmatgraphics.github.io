@@ -113,3 +113,7 @@ footer{padding-bottom:96px}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 #c-about{white-space:pre-line}
 .shots img{max-height:70vh;max-width:100%;width:auto;height:auto}
+.card .info .tag{display:inline-block;margin-bottom:8px;padding:3px 10px;border:1px solid var(--line);border-radius:20px;font-weight:700;font-size:12px}
+.card .info .view{margin-top:10px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.ask{margin-top:40px;text-align:center}.ask p{margin:0 0 14px;font-weight:700}
+@media (max-width:520px){#portfolio .tabs{flex-wrap:nowrap;gap:6px}#portfolio .tabs button{padding-inline:12px;font-size:13px;min-width:0}}

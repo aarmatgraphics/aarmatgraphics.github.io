@@ -8,6 +8,8 @@ const PROJECTS = [
  {
   "cat": "packaging",
   "title": "Gokul Poha",
+  "line": "30 kg rice bag design",
+  "proof": "610 × 1050 mm · CMYK + 2 spot",
   "thumb": "t-gokul-3d",
   "client": "Gokul Mamra Pvt. Ltd., Bavla",
   "spec": "30 kg · 610 × 1050 mm",
@@ -23,6 +25,8 @@ const PROJECTS = [
  {
   "cat": "packaging",
   "title": "FeedMan Champ series",
+  "line": "50 kg cattle feed bag series",
+  "proof": "670 × 1055 mm layout",
   "thumb": "t-champ-3d",
   "client": "FeedMan AgroVet, Modasa",
   "spec": "50 kg · cattle feed",
@@ -41,6 +45,8 @@ const PROJECTS = [
  {
   "cat": "packaging",
   "title": "Klayora Clay Bottle Box",
+  "line": "Carton design for a clay bottle",
+  "proof": "12 × 12 × 31 cm",
   "thumb": "t-klayora-3d",
   "client": "Klayora",
   "spec": "12 × 12 × 31 cm carton",
@@ -58,6 +64,8 @@ const PROJECTS = [
  {
   "cat": "packaging",
   "title": "Rajbhog Gold Suji and Rawa",
+  "line": "30 kg suji and rawa bags",
+  "proof": "500 × 850 mm · Glossy BOPP",
   "thumb": "t-rajbhog-3d",
   "client": "Vishwachandra Agro Industries, Jalgaon",
   "spec": "30 kg · 500 × 850 mm · Glossy BOPP",
@@ -75,6 +83,8 @@ const PROJECTS = [
  {
   "cat": "logos",
   "title": "Shree Ram Children’s Wear",
+  "line": "Logo for a kids’ clothing brand",
+  "proof": "3 concepts",
   "thumb": "t-shreeram",
   "client": "Kids’ clothing",
   "spec": "3 concepts",
@@ -91,6 +101,8 @@ const PROJECTS = [
  {
   "cat": "posters",
   "title": "Ganesh Chaturthi poster",
+  "line": "Festival greeting post",
+  "proof": "Square social format",
   "client": "Kotak Polypack Industries",
   "spec": "Square social post",
   "images": [
@@ -110,7 +122,10 @@ let filter = 'all', showAll = false;
 const cards = PROJECTS.map(p => {
   const card = el('button',{className:'card',type:'button'},
     el('img',{src:src(p.thumb||p.images[0]),alt:p.title,loading:'lazy'}),
-    el('span',{className:'info'}, el('b',{textContent:p.title}), el('span',{textContent:p.client+' · '+p.spec})));
+    el('span',{className:'info'},
+      el('span',{className:'tag',textContent:{packaging:'Packaging',logos:'Logo',posters:'Poster'}[p.cat]}),
+      el('b',{textContent:p.title}), el('span',{textContent:p.line}), el('span',{textContent:p.proof}),
+      el('span',{className:'view',textContent:'View case'})));
   card.onclick = () => openCase(p);
   $('#grid').append(card);
   return {card,p};
