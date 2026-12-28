@@ -52,6 +52,19 @@ h2{color:var(--gold)}
 figure img{border:1px solid var(--line)}
 .cta{background:linear-gradient(120deg,#0b3a52,#2b1f4e)}
 .cta .btn{background:linear-gradient(100deg,#e0ad6e,#f5d3a3)}
+.pills{display:flex;gap:8px;margin-bottom:22px}
+.pills button,#cx{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:30px;padding:9px 16px;cursor:pointer;white-space:nowrap}
+.pills button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#0d0e1c}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:inherit;color:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;min-width:0}
+.card[hidden]{display:none}.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#fff;margin-bottom:8px}
+.card .tag{font-size:12px;font-weight:600;border:1px solid var(--gold);color:var(--gold);border-radius:20px;padding:1px 10px}
+.card small{color:var(--muted);font-size:.85rem}.card .view{margin-top:8px;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.card:hover,.card:focus-visible{border-color:var(--accent)}
+.ask{text-align:center;margin-top:36px}.ask p{font-weight:600;margin:0 0 14px}
+dialog{width:min(820px,94vw);max-height:90vh;padding:20px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px}
+dialog::backdrop{background:rgba(0,0,0,.7)}.dh{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:16px}#cs{margin:4px 0 0;color:var(--muted)}
+#ci img{display:block;max-width:100%;max-height:70vh;margin:0 auto 14px;border-radius:10px}
+@media(max-width:540px){.pills{gap:6px}.pills button{padding:8px 11px;font-size:13px}}
 </style></head><body>
 <header><div class="wrap"><span class="brand"><img src="../images/favicon.png" alt="">Aarmat Graphics</span>
 <nav><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
@@ -69,13 +82,17 @@ figure img{border:1px solid var(--line)}
 <article class="svc"><h3>Poster &amp; Social Media</h3><p>Festival greetings, offers and launch posts.</p><a href="https://wa.me/919328554852?text=Hello%20Aarmat%20Graphics%2C%20I%20need%20Poster%20and%20Social%20Media." target="_blank" rel="noopener">Ask on WhatsApp</a></article>
 <article class="svc"><h3>Print-ready Files</h3><p>Colour separation, CMYK and spot colours, marked dimensions.</p><a href="https://wa.me/919328554852?text=Hello%20Aarmat%20Graphics%2C%20I%20need%20Print-ready%20Files." target="_blank" rel="noopener">Ask on WhatsApp</a></article>
 </div></div></section>
-<section class="band" id="work"><div class="wrap"><h2>Our work</h2><div class="work"><figure><img src="../images/gokul-3d.webp" alt="Gokul Poha: 30 kg rice bag" loading="lazy"><figcaption><b>Gokul Poha</b><span>30 kg rice bag</span></figcaption></figure>
-<figure><img src="../images/champ-3d.webp" alt="FeedMan Champ: Cattle feed bag series" loading="lazy"><figcaption><b>FeedMan Champ</b><span>Cattle feed bag series</span></figcaption></figure>
-<figure><img src="../images/klayora-3d.webp" alt="Klayora: Clay bottle carton" loading="lazy"><figcaption><b>Klayora</b><span>Clay bottle carton</span></figcaption></figure>
-<figure><img src="../images/rajbhog-3d.webp" alt="Rajbhog Gold: Suji and rawa bags" loading="lazy"><figcaption><b>Rajbhog Gold</b><span>Suji and rawa bags</span></figcaption></figure>
-<figure><img src="../images/t-shreeram.webp" alt="Shree Ram: Logo design" loading="lazy"><figcaption><b>Shree Ram</b><span>Logo design</span></figcaption></figure>
-<figure><img src="../images/ganesh.webp" alt="Kotak Polypack: Festival poster" loading="lazy"><figcaption><b>Kotak Polypack</b><span>Festival poster</span></figcaption></figure>
-</div></div></section>
+<section class="band" id="work"><div class="wrap"><h2>Our work</h2>
+<div class="pills"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="packaging" aria-pressed="false">Packaging</button><button type="button" data-f="logo" aria-pressed="false">Logo</button><button type="button" data-f="poster" aria-pressed="false">Poster</button></div>
+<div class="work"><button type="button" class="card" data-cat="packaging" data-images="gokul-3d gokul"><img src="../images/gokul-3d.webp" alt="Gokul Poha: 30 kg rice bag design" loading="lazy"><span class="tag">Packaging</span><b>Gokul Poha</b><span>30 kg rice bag design</span><small>610 × 1050 mm · CMYK + 2 spot</small><span class="view">View case</span></button>
+<button type="button" class="card" data-cat="packaging" data-images="champ-3d nidhi"><img src="../images/champ-3d.webp" alt="FeedMan Champ: 50 kg cattle feed bag series" loading="lazy"><span class="tag">Packaging</span><b>FeedMan Champ</b><span>50 kg cattle feed bag series</span><small>670 × 1055 mm layout</small><span class="view">View case</span></button>
+<button type="button" class="card" data-cat="packaging" data-images="klayora-3d klayora-sides klayora-flat"><img src="../images/klayora-3d.webp" alt="Klayora: Carton design for a clay bottle" loading="lazy"><span class="tag">Packaging</span><b>Klayora</b><span>Carton design for a clay bottle</span><small>12 × 12 × 31 cm</small><span class="view">View case</span></button>
+<button type="button" class="card" data-cat="packaging" data-images="rajbhog-3d suji rawa"><img src="../images/rajbhog-3d.webp" alt="Rajbhog Gold: 30 kg suji and rawa bags" loading="lazy"><span class="tag">Packaging</span><b>Rajbhog Gold</b><span>30 kg suji and rawa bags</span><small>500 × 850 mm · Glossy BOPP</small><span class="view">View case</span></button>
+<button type="button" class="card" data-cat="logo" data-images="shreeram-2 shreeram-1 shreeram-3"><img src="../images/t-shreeram.webp" alt="Shree Ram: Logo for a kids’ clothing brand" loading="lazy"><span class="tag">Logo</span><b>Shree Ram</b><span>Logo for a kids’ clothing brand</span><small>3 concepts</small><span class="view">View case</span></button>
+<button type="button" class="card" data-cat="poster" data-images="ganesh"><img src="../images/ganesh.webp" alt="Kotak Polypack: Festival greeting post" loading="lazy"><span class="tag">Poster</span><b>Kotak Polypack</b><span>Festival greeting post</span><small>Square social format</small><span class="view">View case</span></button>
+</div>
+<div class="ask"><p>Need a design like this?</p><a class="btn" href="https://wa.me/919328554852?text=Hello%20Aarmat%20Graphics%2C%20I%20saw%20your%20work%20and%20need%20a%20design." target="_blank" rel="noopener">Ask on WhatsApp</a></div></div></section>
+<dialog id="case" aria-labelledby="ct"><div class="dh"><div><h3 id="ct"></h3><p id="cs"></p></div><button type="button" id="cx">Close</button></div><div id="ci"></div></dialog>
 <section class="band" id="process"><div class="wrap"><h2>How we work</h2><ol class="steps"><li><h3>Send details</h3><p>Product, size, colours and language on WhatsApp.</p></li>
 <li><h3>We design</h3><p>We make the layout for your product.</p></li>
 <li><h3>You check</h3><p>You see a proof and tell us the changes.</p></li>
@@ -85,4 +102,11 @@ figure img{border:1px solid var(--line)}
 <div class="row"><a class="btn" href="https://wa.me/919328554852?text=Hello%20Aarmat%20Graphics%2C%20I%20want%20a%20quote.%20My%20product%20is%3A%20" target="_blank" rel="noopener">WhatsApp +91 93285 54852</a></div>
 <p>Email: <a href="mailto:himmatgohil909@gmail.com">himmatgohil909@gmail.com</a></p></div></div></main>
 <footer><div class="wrap">© 2026 Aarmat Graphics · Bavla, Ahmedabad, Gujarat</div></footer>
-</body></html>
+<script>
+const d=document.getElementById('case'),cards=[...document.querySelectorAll('.card')],pills=[...document.querySelectorAll('[data-f]')];
+pills.forEach(b=>b.onclick=()=>{pills.forEach(x=>x.setAttribute('aria-pressed',x===b));cards.forEach(c=>c.hidden=b.dataset.f!=='all'&&c.dataset.cat!==b.dataset.f)});
+cards.forEach(c=>c.onclick=()=>{const t=c.querySelector('b').textContent;document.getElementById('ct').textContent=t;
+document.getElementById('cs').textContent=c.querySelector('.tag+b+span').textContent+' · '+c.querySelector('small').textContent;
+document.getElementById('ci').replaceChildren(...c.dataset.images.split(' ').map((n,i)=>Object.assign(new Image(),{src:'../images/'+n+'.webp',alt:t+', view '+(i+1)})));d.showModal();d.scrollTop=0});
+document.getElementById('cx').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+</script></body></html>
