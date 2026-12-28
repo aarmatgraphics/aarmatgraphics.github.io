@@ -117,3 +117,6 @@ footer{padding-bottom:96px}
 .card .info .view{margin-top:10px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .ask{margin-top:40px;text-align:center}.ask p{margin:0 0 14px;font-weight:700}
 @media (max-width:520px){#portfolio .tabs{flex-wrap:nowrap;gap:6px}#portfolio .tabs button{padding-inline:12px;font-size:13px;min-width:0}}
+.card .info .view{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;border:1px solid var(--line);border-radius:40px;background:var(--surface);text-decoration:none;color:var(--ink);font-size:14px;transition:background-color .2s,color .2s}
+.card:hover .info .view,.card:focus-visible .info .view{background:var(--tint);color:#fff}
+.promise .btn{margin:8px 8px 0 0!important}
