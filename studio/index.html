@@ -7,8 +7,7 @@
 <link rel="icon" href="../images/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600&display=swap">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#20213f;--muted:#5b5d78;--line:#dcdeea;--accent:#2d2e73;--cyan:#1cbfdd}
-@media(prefers-color-scheme:dark){:root{--bg:#12132a;--card:#1b1c39;--ink:#f1f2fa;--muted:#b3b5cf;--line:#33355c;--accent:#4a4cc0}}
+:root{--bg:#0d0e1c;--card:#171931;--ink:#f4f4fb;--muted:#a9abc8;--line:#2c2f55;--accent:#1cbfdd;--gold:#e0ad6e;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,sans-serif}
 h1,h2,h3{font-family:Montserrat,sans-serif;line-height:1.2;margin:0;text-wrap:balance}
 .wrap{max-width:1080px;margin:0 auto;padding-inline:20px}
@@ -39,6 +38,20 @@ figcaption{margin-top:10px}figcaption span{display:block;color:var(--muted);font
 footer{padding-block:28px;text-align:center;color:var(--muted);font-size:.9rem}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:44px}.die{max-width:340px;margin:12px auto}.grid,.steps{grid-template-columns:1fr 1fr}.work{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.grid,.steps,.work{grid-template-columns:1fr}nav{display:none}}
+body{background:radial-gradient(900px 600px at 85% 0,#2b1f4e 0,transparent 70%),radial-gradient(800px 500px at 0 12%,#0b3a52 0,transparent 70%),var(--bg);background-repeat:no-repeat}
+header{background:rgba(13,14,28,.88);backdrop-filter:blur(10px)}
+.btn{background:linear-gradient(100deg,#1cbfdd,#7fe0f0);color:#0d0e1c;border-radius:40px}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--gold)}
+h1{background:linear-gradient(100deg,#fff 35%,#1cbfdd 70%,#e0ad6e);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+h2{color:var(--gold)}
+.die{outline-color:var(--gold);border-radius:18px;box-shadow:0 24px 70px rgba(28,191,221,.22)}
+.svc,.steps li{border-radius:18px;border-top:3px solid var(--accent)}
+.svc:nth-child(even),.steps li:nth-child(even){border-top-color:var(--gold)}
+.svc a{text-decoration-color:var(--gold)}
+.steps li::before{color:var(--gold)}
+figure img{border:1px solid var(--line)}
+.cta{background:linear-gradient(120deg,#0b3a52,#2b1f4e)}
+.cta .btn{background:linear-gradient(100deg,#e0ad6e,#f5d3a3)}
 </style></head><body>
 <header><div class="wrap"><span class="brand"><img src="../images/favicon.png" alt="">Aarmat Graphics</span>
 <nav><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
