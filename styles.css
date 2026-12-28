@@ -102,10 +102,6 @@ footer{padding-bottom:96px}
 .promise li::before{content:counter(p);position:absolute;left:0;top:18px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font:800 15px var(--head)}
 .promise b{display:block;font:700 17px var(--head)}.promise span{color:var(--muted)}
 /* cursor light */
-#glow{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:multiply;background:radial-gradient(360px circle at var(--x,50%) var(--y,50%),rgba(29,78,216,.16),rgba(236,72,153,.08) 45%,transparent 70%)}
-#glow.on{opacity:1}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #glow{mix-blend-mode:screen;background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),rgba(96,140,255,.24),rgba(236,72,153,.10) 45%,transparent 70%)}}
-:root[data-theme="dark"] #glow{mix-blend-mode:screen;background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),rgba(96,140,255,.24),rgba(236,72,153,.10) 45%,transparent 70%)}
 @media (max-width:900px){.studio{grid-template-columns:1fr}nav a{padding:0 8px}}
 
 .steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:left;counter-reset:step}
