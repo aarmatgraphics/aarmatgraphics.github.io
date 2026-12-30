@@ -86,6 +86,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .float{padding:12px 20px}
 @media(max-width:540px){.pills button{padding:8px 11px;font-size:13px}header .btn{padding:8px 16px}}
 @media(prefers-reduced-motion:reduce){.btn,.pills button,#cx,.svc a,.card .view,.float{transition:none}}
+/* transparent buttons */
+.btn,.btn.alt,.cta .btn,.pills button,.pills button[aria-pressed="true"],#cx,.svc a,.card .view,.float{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn,.cta .btn{border-color:var(--accent);background:rgba(28,191,221,.14)}
+.btn.alt{border-color:var(--gold);background:transparent}
+.cta .btn{border-color:var(--gold);background:rgba(224,173,110,.16)}
+.pills button[aria-pressed="true"]{border-color:var(--accent);background:rgba(28,191,221,.28)}
+.svc a,.card .view{border-color:rgba(28,191,221,.6)}
+.svc a:hover,.svc a:focus-visible,.card:hover .view,.card:focus-visible .view{background:rgba(28,191,221,.28);color:#fff}
+.float{background:rgba(15,122,67,.55);border-color:rgba(110,231,168,.6)}
 </style></head><body>
 <header><div class="wrap"><span class="brand"><img src="../images/favicon.png" alt="">Aarmat Graphics</span>
 <nav><a href="#services">Services</a><a href="#work">Work</a><a href="#why">Why us</a><a href="#about">About</a><a href="#contact">Contact</a></nav>

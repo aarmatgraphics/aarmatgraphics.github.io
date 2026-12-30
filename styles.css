@@ -120,3 +120,8 @@ footer{padding-bottom:96px}
 .card .info .view{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;border:1px solid var(--line);border-radius:40px;background:var(--surface);text-decoration:none;color:var(--ink);font-size:14px;transition:background-color .2s,color .2s}
 .card:hover .info .view,.card:focus-visible .info .view{background:var(--tint);color:#fff}
 .promise .btn{margin:8px 8px 0 0!important}
+/* transparent buttons */
+.btn,.btn.solid,header .btn,.tabs button,.tabs button[aria-pressed="true"],#theme,.card .info .view,.float{background:transparent!important;color:var(--ink)!important;border:1px solid var(--glass-ring)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.solid,header .btn,.tabs button[aria-pressed="true"]{border-color:var(--tint)!important;background:rgba(59,110,230,.14)!important}
+.float{border-color:#0f7a43!important;background:rgba(15,122,67,.16)!important}
+.card:hover .info .view,.card:focus-visible .info .view{background:rgba(59,110,230,.16)!important}
