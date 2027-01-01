@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Design files | Aarmat Graphics</title>
+<link rel="icon" href="../images/favicon.png">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0d0e1c;color:#eef0f8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:32px 16px}
+h1{font-size:1.6rem;margin:0 0 4px}a{color:#1cbfdd}
+.box{background:#171931;border:1px solid #2b2e4f;border-radius:12px;padding:20px;margin-top:20px}
+label{display:block;margin:12px 0 4px;font-size:.9rem;color:#b9bdd6}
+input{width:100%;padding:11px;border-radius:8px;border:1px solid #3a3e66;background:#0d0e1c;color:inherit;font:inherit}
+button,.btn{display:inline-block;margin:14px 8px 0 0;padding:10px 18px;border-radius:999px;border:1px solid #1cbfdd;background:rgba(28,191,221,.15);color:#eef0f8;font:600 .95rem system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:20px}
+.card{background:#171931;border:1px solid #2b2e4f;border-radius:12px;padding:12px}
+.card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px}
+.card b{display:block;margin-top:8px}
+#msg{color:#ffb4a8;min-height:1.5em;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+<a href="../">← Back to site</a>
+<h1>Design files</h1>
+<div class="box" id="lock">
+  <form id="unlock">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" required autocomplete="current-password">
+    <button>Open</button>
+  </form>
+  <p id="msg" role="alert"></p>
+</div>
+<div class="grid" id="grid"></div>
+<details class="box" id="admin" hidden>
+  <summary>Add or remove designs (owner)</summary>
+  <form id="add">
+    <label for="n">Design name</label><input id="n" required>
+    <label for="l">Google Drive link of the CDR file</label><input id="l" type="url" required placeholder="https://drive.google.com/...">
+    <label for="p">Photo (JPG or PNG)</label><input id="p" type="file" accept="image/*" required>
+    <button>Add design</button>
+  </form>
+  <button type="button" id="save">Download data.json</button>
+  <p>After adding or removing, download data.json and upload it to the <b>files</b> folder on GitHub. Nothing changes on the site until you do.</p>
+</details>
+</main>
+<script>
+const $=id=>document.getElementById(id), enc=new TextEncoder();
+let items=[], password='', saved=null;
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function key(pw,salt){
+  const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+function render(){
+  $('grid').replaceChildren(...items.map((it,i)=>{
+    const d=document.createElement('div');d.className='card';
+    const img=new Image();img.src=it.photo;img.alt=it.name;
+    const b=document.createElement('b');b.textContent=it.name;
+    const a=document.createElement('a');a.className='btn';a.textContent='Download CDR';a.target='_blank';a.rel='noopener noreferrer';
+    if(/^https:\/\//i.test(it.link))a.href=it.link;
+    const r=document.createElement('button');r.type='button';r.textContent='Remove';
+    r.onclick=()=>{if(r.textContent==='Remove'){r.textContent='Tap again to remove';return}items.splice(i,1);render()};
+    r.hidden=!$('admin').open;
+    d.append(img,b,a,r);return d;
+  }));
+}
+$('admin').addEventListener('toggle',render);
+const ready=fetch('data.json',{cache:'no-store'}).then(async r=>{
+  if(r.ok){saved=await r.json();return}
+  if(r.status!==404)throw 0;
+  $('pw').autocomplete='new-password';
+  $('msg').textContent='First time setup: type a new password (12 letters or more) and press Open.';
+}).catch(()=>{$('msg').textContent='Could not load the files. Refresh the page.';$('unlock').querySelector('button').disabled=true});
+$('unlock').onsubmit=async e=>{
+  e.preventDefault();await ready;
+  const pw=$('pw').value;
+  if(saved){
+    $('msg').textContent='Opening...';
+    try{
+      const k=await key(pw,unb64(saved.salt));
+      items=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(saved.iv)},k,unb64(saved.data))));
+    }catch{$('msg').textContent='Wrong password.';return}
+  }else if(pw.length<12){$('msg').textContent='Use 12 letters or more.';return}
+  password=pw;$('lock').hidden=true;$('admin').hidden=false;$('admin').open=!saved;render();
+};
+$('add').onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.target, img=await createImageBitmap($('p').files[0]);
+  const s=Math.min(1,600/Math.max(img.width,img.height)), c=document.createElement('canvas');
+  c.width=img.width*s;c.height=img.height*s;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  items.push({name:$('n').value.trim(),link:$('l').value.trim(),photo:c.toDataURL('image/jpeg',.8)});
+  form.reset();render();
+};
+$('save').onclick=async()=>{
+  const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(password,salt),enc.encode(JSON.stringify(items)));
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(data))})],{type:'application/json'}));
+  a.download='data.json';a.click();
+};
+</script>
+</body>
+</html>
