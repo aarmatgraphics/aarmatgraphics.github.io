@@ -144,7 +144,7 @@ $('unlock').onsubmit=async e=>{
   try{inner=await unseal($('pw').value,saved)}catch{$('msg').textContent='Wrong password.';return}
   password=$('pw').value;$('lock').hidden=true;$('welcome').hidden=false;
   $('hello').textContent='Welcome, '+$('who').value.trim();startVideo();
-  let n=7;const tick=()=>{
+  let n=20;const tick=()=>{
     if(!n){$('welcome').hidden=true;$('lock2').hidden=false;$('pw2').focus();return}
     $('count').textContent='Please wait '+n+' seconds';n--;setTimeout(tick,1000);
   };tick();
