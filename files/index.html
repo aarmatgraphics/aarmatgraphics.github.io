@@ -39,20 +39,29 @@ button,.btn{display:inline-block;margin:14px 8px 0 0;padding:10px 18px;border-ra
 </div>
 <div class="grid" id="grid"></div>
 <details class="box" id="admin" hidden>
-  <summary>Add or remove designs (owner)</summary>
-  <form id="add">
-    <label for="n">Design name</label><input id="n" required>
-    <label for="l">Google Drive link of the CDR file</label><input id="l" type="url" required placeholder="https://drive.google.com/...">
-    <label for="p">Photo (JPG or PNG)</label><input id="p" type="file" accept="image/*" required>
-    <button>Add design</button>
+  <summary>Admin: add or remove designs</summary>
+  <form id="alogin">
+    <label for="apw">Admin password</label><input id="apw" type="password" required autocomplete="off">
+    <button>Admin login</button>
+    <p id="amsg" role="alert"></p>
   </form>
-  <button type="button" id="save">Download data.json</button>
-  <p>After adding or removing, download data.json and upload it to the <b>files</b> folder on GitHub. Nothing changes on the site until you do.</p>
+  <div id="tools" hidden>
+    <form id="add">
+      <label for="n">Design name</label><input id="n" required>
+      <label for="f">CDR file (up to 25 MB)</label><input id="f" type="file" required>
+      <label for="p">Photo (JPG or PNG)</label><input id="p" type="file" accept="image/*" required>
+      <button>Add design</button>
+      <p id="fmsg" role="status"></p>
+    </form>
+    <button type="button" id="save">Download data.json</button>
+    <p>Upload data.json, and any .bin file downloaded when you added a design, to the <a href="https://github.com/aarmatgraphics/aarmatgraphics.github.io/upload/main/files" target="_blank" rel="noopener">files folder on GitHub</a>, then press Commit changes. Nothing changes on the site until you do.</p>
+  </div>
 </details>
 </main>
 <script>
 const $=id=>document.getElementById(id), enc=new TextEncoder();
-let items=[], password='', saved=null;
+let items=[], password='', saved=null, isAdmin=false;
+const ADMIN={salt:'fZg5tVGB7ac7J0OEZbm5pw==',hash:'fJy7ZS4tr/+dhGnX8L2Y7AQU98LUsnV4B+bDdlxtquw='};
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function key(pw,salt){
@@ -79,11 +88,20 @@ function render(){
     else if(/^https:\/\//i.test(it.link))a.href=it.link;
     const r=document.createElement('button');r.type='button';r.textContent='Remove';
     r.onclick=()=>{if(r.textContent==='Remove'){r.textContent='Tap again to remove';return}items.splice(i,1);render()};
-    r.hidden=!$('admin').open;
+    r.hidden=!isAdmin;
     d.append(img,b,a,r);return d;
   }));
 }
-$('admin').addEventListener('toggle',render);
+$('alogin').onsubmit=async e=>{
+  e.preventDefault();$('amsg').textContent='Checking...';
+  const base=await crypto.subtle.importKey('raw',enc.encode($('apw').value),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:unb64(ADMIN.salt),iterations:600000,hash:'SHA-256'},base,256);
+  if(b64(new Uint8Array(bits))!==ADMIN.hash){$('amsg').textContent='Wrong admin password.';return}
+  isAdmin=true;$('alogin').hidden=true;$('tools').hidden=false;render();
+};
+function saveFile(bytes,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes]));a.download=name;a.click();
+}
 const ready=fetch('data.json',{cache:'no-store'}).then(async r=>{
   if(r.ok){saved=await r.json();return}
   if(r.status!==404)throw 0;
@@ -103,7 +121,7 @@ $('unlock').onsubmit=async e=>{
   password=pw;
   if(saved)fetch('https://formsubmit.co/ajax/himmatgohil909@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
     body:JSON.stringify({_subject:'Design files opened',name:$('who').value.trim(),time:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})})}).catch(()=>{});
-  $('lock').hidden=true;$('admin').hidden=false;$('admin').open=!saved;render();
+  $('lock').hidden=true;$('admin').hidden=false;render();
 };
 $('add').onsubmit=async e=>{
   e.preventDefault();
@@ -111,15 +129,20 @@ $('add').onsubmit=async e=>{
   const s=Math.min(1,600/Math.max(img.width,img.height)), c=document.createElement('canvas');
   c.width=img.width*s;c.height=img.height*s;
   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
-  items.push({name:$('n').value.trim(),link:$('l').value.trim(),photo:c.toDataURL('image/jpeg',.8)});
+  const cdr=$('f').files[0];
+  if(cdr.size>25*1024*1024){$('fmsg').textContent='This file is over 25 MB. GitHub will not accept it here.';return}
+  const raw=crypto.getRandomValues(new Uint8Array(32)), iv=crypto.getRandomValues(new Uint8Array(12));
+  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt']);
+  const file='f'+[...crypto.getRandomValues(new Uint8Array(6))].map(v=>v.toString(16).padStart(2,'0')).join('')+'.bin';
+  saveFile(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,await cdr.arrayBuffer()),file);
+  items.push({name:$('n').value.trim(),filename:cdr.name,file,key:b64(raw),iv:b64(iv),photo:c.toDataURL('image/jpeg',.8)});
+  $('fmsg').textContent='Added. Keep the downloaded '+file+' and upload it with data.json.';
   form.reset();render();
 };
 $('save').onclick=async()=>{
   const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
   const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(password,salt),enc.encode(JSON.stringify(items)));
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(data))})],{type:'application/json'}));
-  a.download='data.json';a.click();
+  saveFile(JSON.stringify({salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(data))}),'data.json');
 };
 </script>
 </body>
