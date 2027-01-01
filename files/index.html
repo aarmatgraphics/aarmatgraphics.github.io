@@ -28,9 +28,12 @@ button,.btn{display:inline-block;margin:14px 8px 0 0;padding:10px 18px;border-ra
 <h1>Design files</h1>
 <div class="box" id="lock">
   <form id="unlock">
+    <label for="who">Your name</label>
+    <input id="who" required maxlength="60" autocomplete="name">
     <label for="pw">Password</label>
     <input id="pw" type="password" required autocomplete="current-password">
     <button>Open</button>
+    <p>Your name is sent to Aarmat Graphics when the files open.</p>
   </form>
   <p id="msg" role="alert"></p>
 </div>
@@ -97,7 +100,10 @@ $('unlock').onsubmit=async e=>{
       items=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(saved.iv)},k,unb64(saved.data))));
     }catch{$('msg').textContent='Wrong password.';return}
   }else if(pw.length<12){$('msg').textContent='Use 12 letters or more.';return}
-  password=pw;$('lock').hidden=true;$('admin').hidden=false;$('admin').open=!saved;render();
+  password=pw;
+  if(saved)fetch('https://formsubmit.co/ajax/himmatgohil909@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify({_subject:'Design files opened',name:$('who').value.trim(),time:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})})}).catch(()=>{});
+  $('lock').hidden=true;$('admin').hidden=false;$('admin').open=!saved;render();
 };
 $('add').onsubmit=async e=>{
   e.preventDefault();
