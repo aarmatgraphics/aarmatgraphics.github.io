@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="background:#0d0e1c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,9 +20,15 @@ button,.btn{display:inline-block;margin:14px 8px 0 0;padding:10px 18px;border-ra
 .card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px}
 .card b{display:block;margin-top:8px}
 #msg{color:#ffb4a8;min-height:1.5em;margin:8px 0 0}
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:brightness(.35)}
+body.in{background:transparent}
+.in .box,.in .card{background:rgba(23,25,49,.82)}
+#welcome{text-align:center;max-width:560px;margin:12vh auto 0}
+#welcome h2{font-size:1.8rem;margin:0 0 12px}
 </style>
 </head>
 <body>
+<video id="bg" muted loop playsinline hidden></video>
 <main>
 <a href="../">← Back to site</a>
 <h1>Design files</h1>
@@ -36,6 +42,19 @@ button,.btn{display:inline-block;margin:14px 8px 0 0;padding:10px 18px;border-ra
     <p>Your name is sent to Aarmat Graphics when the files open.</p>
   </form>
   <p id="msg" role="alert"></p>
+</div>
+<section class="box" id="welcome" hidden>
+  <h2 id="hello">Welcome</h2>
+  <p><b>Disclaimer:</b> These design files belong to Aarmat Graphics and its clients. Do not copy, share, sell or print them without written permission.</p>
+  <p id="count" aria-live="off"></p>
+</section>
+<div class="box" id="lock2" hidden>
+  <form id="unlock2">
+    <label for="pw2">Second password</label>
+    <input id="pw2" type="password" required autocomplete="off">
+    <button>Open files</button>
+  </form>
+  <p id="msg2" role="alert"></p>
 </div>
 <div class="grid" id="grid"></div>
 <details class="box" id="admin" hidden>
@@ -60,13 +79,22 @@ button,.btn{display:inline-block;margin:14px 8px 0 0;padding:10px 18px;border-ra
 </main>
 <script>
 const $=id=>document.getElementById(id), enc=new TextEncoder();
-let items=[], password='', saved=null, isAdmin=false;
+let items=[], password='', password2='', saved=null, inner=null, isAdmin=false;
 const ADMIN={salt:'fZg5tVGB7ac7J0OEZbm5pw==',hash:'fJy7ZS4tr/+dhGnX8L2Y7AQU98LUsnV4B+bDdlxtquw='};
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function key(pw,salt){
   const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function unseal(pw,o){
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},await key(pw,unb64(o.salt)),unb64(o.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+async function seal(pw,value){
+  const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(pw,salt),enc.encode(JSON.stringify(value)));
+  return {salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(data))};
 }
 async function download(it,a){
   a.textContent='Downloading...';
@@ -103,25 +131,31 @@ function saveFile(bytes,name){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes]));a.download=name;a.click();
 }
 const ready=fetch('data.json',{cache:'no-store'}).then(async r=>{
-  if(r.ok){saved=await r.json();return}
-  if(r.status!==404)throw 0;
-  $('pw').autocomplete='new-password';
-  $('msg').textContent='First time setup: type a new password (12 letters or more) and press Open.';
+  if(!r.ok)throw 0;saved=await r.json();
 }).catch(()=>{$('msg').textContent='Could not load the files. Refresh the page.';$('unlock').querySelector('button').disabled=true});
+function startVideo(){
+  const v=$('bg');
+  for(const t of ['mp4','webm']){const src=document.createElement('source');src.src='bg.'+t;src.type='video/'+t;v.append(src)}
+  v.muted=true;v.hidden=false;document.body.classList.add('in');v.play().catch(()=>{});
+}
 $('unlock').onsubmit=async e=>{
   e.preventDefault();await ready;
-  const pw=$('pw').value;
-  if(saved){
-    $('msg').textContent='Opening...';
-    try{
-      const k=await key(pw,unb64(saved.salt));
-      items=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(saved.iv)},k,unb64(saved.data))));
-    }catch{$('msg').textContent='Wrong password.';return}
-  }else if(pw.length<12){$('msg').textContent='Use 12 letters or more.';return}
-  password=pw;
-  if(saved)fetch('https://formsubmit.co/ajax/himmatgohil909@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+  $('msg').textContent='Opening...';
+  try{inner=await unseal($('pw').value,saved)}catch{$('msg').textContent='Wrong password.';return}
+  password=$('pw').value;$('lock').hidden=true;$('welcome').hidden=false;
+  $('hello').textContent='Welcome, '+$('who').value.trim();startVideo();
+  let n=7;const tick=()=>{
+    if(!n){$('welcome').hidden=true;$('lock2').hidden=false;$('pw2').focus();return}
+    $('count').textContent='Please wait '+n+' seconds';n--;setTimeout(tick,1000);
+  };tick();
+};
+$('unlock2').onsubmit=async e=>{
+  e.preventDefault();$('msg2').textContent='Opening...';
+  try{items=await unseal($('pw2').value,inner)}catch{$('msg2').textContent='Wrong password.';return}
+  password2=$('pw2').value;
+  fetch('https://formsubmit.co/ajax/himmatgohil909@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
     body:JSON.stringify({_subject:'Design files opened',name:$('who').value.trim(),time:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})})}).catch(()=>{});
-  $('lock').hidden=true;$('admin').hidden=false;render();
+  $('lock2').hidden=true;$('admin').hidden=false;render();
 };
 $('add').onsubmit=async e=>{
   e.preventDefault();
@@ -140,9 +174,7 @@ $('add').onsubmit=async e=>{
   form.reset();render();
 };
 $('save').onclick=async()=>{
-  const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
-  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(password,salt),enc.encode(JSON.stringify(items)));
-  saveFile(JSON.stringify({salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(data))}),'data.json');
+  saveFile(JSON.stringify(await seal(password,await seal(password2,items))),'data.json');
 };
 </script>
 </body>
